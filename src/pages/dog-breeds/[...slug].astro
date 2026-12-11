@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+
+export async function getStaticPaths() {
+	const breeds = await getCollection('dogBreeds');
+	return breeds.map((breed) => ({
+		params: { slug: breed.id },
+		props: breed,
+	}));
+}
+
+const breed = Astro.props;
+const { Content } = await render(breed);
+---
+
+<!doctype html>
+<html lang="uk">
+	<head>
+		<BaseHead title={breed.data.title} description={`Порода ${breed.data.title}`} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>{breed.data.title}</h1>
+			<img src={breed.data.image} alt={breed.data.title} width="800" height="600" />
+			<Content />
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	h1 {
+		font-size: 24px;
+	}
+
+	h2 {
+		font-size: 16px;
+	}
+</style>

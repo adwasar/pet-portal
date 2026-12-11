@@ -17,4 +17,12 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const dogBreeds = defineCollection({
+	loader: glob({ base: './src/content/dog-breeds', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		image: z.string(),
+	}),
+});
+
+export const collections = { blog, dogBreeds };
