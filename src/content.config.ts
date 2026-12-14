@@ -25,4 +25,12 @@ const dogBreeds = defineCollection({
 	}),
 });
 
-export const collections = { blog, dogBreeds };
+const catBreeds = defineCollection({
+	loader: glob({ base: './src/content/cat-breeds', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		image: z.string(),
+	}),
+});
+
+export const collections = { blog, dogBreeds, catBreeds };

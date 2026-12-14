@@ -1,5 +1,5 @@
 ---
 title: 'Австралійський келпі'
-image: 'https://placedog.net/400/300?id=2'
+image: 'https://images.dog.ceo/breeds/kelpie/n02105412_1031.jpg'
 ---
 

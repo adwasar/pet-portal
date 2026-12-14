@@ -1,5 +1,5 @@
 ---
 title: 'Австралійська овчарка'
-image: 'https://placedog.net/400/300?id=1'
+image: 'https://images.dog.ceo/breeds/australian-shepherd/forest.jpg'
 ---
 
