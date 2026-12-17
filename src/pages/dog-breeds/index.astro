@@ -25,7 +25,7 @@ const breeds = (await getCollection('dogBreeds'))
 					<li class="item">
 						<a href={`/dog-breeds/${breed.id}/`} class="card">
 							<img src={breed.data.image} alt={breed.data.title} width="400" height="300" loading="lazy" decoding="async" />
-							<h2 class="item-title">{breed.data.title}</h2>
+							<h2 class="card-title">{breed.data.title}</h2>
 						</a>
 					</li>
 				))}
